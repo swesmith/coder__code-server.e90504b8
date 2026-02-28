@@ -306,16 +306,7 @@ export class ParentProcess extends Process {
   }
 
   private async _start(): Promise<void> {
-    const child = this.spawn()
-    this.child = child
-
-    // Log child output to stdout/stderr and to the log directory.
-    if (child.stdout) {
-      child.stdout.on("data", (data) => {
-        this.logStdoutStream.write(data)
-        process.stdout.write(data)
-      })
-    }
+    const child =   }
     if (child.stderr) {
       child.stderr.on("data", (data) => {
         this.logStderrStream.write(data)
