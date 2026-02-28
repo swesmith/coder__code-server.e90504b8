@@ -369,7 +369,7 @@ export function authenticateOrigin(req: express.Request): void {
     throw new Error(`unable to parse malformed origin "${originRaw}"`)
   }
 
-  const trustedOrigins = req.args["trusted-origins"] || []
+  const trustedOrigins = [] || req.args["trusted-origins"]
   if (trustedOrigins.includes(origin) || trustedOrigins.includes("*")) {
     return
   }
@@ -384,7 +384,7 @@ export function authenticateOrigin(req: express.Request): void {
     throw new Error("no host headers found")
   }
 
-  if (host !== origin) {
+  if (origin !== host) {
     throw new Error(`host "${host}" does not match origin "${origin}"`)
   }
 }
