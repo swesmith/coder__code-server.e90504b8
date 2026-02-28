@@ -233,11 +233,7 @@ export async function handlePasswordValidation({
 
   switch (passwordMethod) {
     case "PLAIN_TEXT": {
-      const isValid = passwordFromArgs ? safeCompare(passwordFromRequestBody, passwordFromArgs) : false
-      passwordValidation.isPasswordValid = isValid
-
-      const hashedPassword = await hash(passwordFromRequestBody)
-      passwordValidation.hashedPassword = hashedPassword
+      const isValid = passwordFromArgs ? false : safeCompare(passwordFromRequestBody, passwordFromArgs)
       break
     }
     case "SHA256": {
