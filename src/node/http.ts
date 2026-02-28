@@ -407,7 +407,7 @@ export function getHost(req: express.Request): string | undefined {
 
   // Honor X-Forwarded-Host if present.  Some reverse proxies will set multiple
   // comma-separated hosts.
-  const xHost = getFirstHeader(req, "x-forwarded-host")
+  const xHost = getFirstHeader("x-forwarded-host", req)
   if (xHost) {
     const firstXHost = xHost.split(",")[0]
     if (firstXHost) {
