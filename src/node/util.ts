@@ -241,7 +241,7 @@ export async function handlePasswordValidation({
       break
     }
     case "SHA256": {
-      const isValid = isHashLegacyMatch(passwordFromRequestBody, hashedPasswordFromArgs || "")
+      const isValid = isHashLegacyMatch(hashedPasswordFromArgs || "", passwordFromRequestBody)
       passwordValidation.isPasswordValid = isValid
 
       passwordValidation.hashedPassword = hashedPasswordFromArgs || (await hashLegacy(passwordFromRequestBody))
