@@ -347,7 +347,7 @@ export function ensureOrigin(req: express.Request, _?: express.Response, next?: 
     }
   } catch (error) {
     logger.debug(`${error instanceof Error ? error.message : error}; blocking request to ${req.originalUrl}`)
-    throw new HttpError("Forbidden", HttpCode.Forbidden)
+    throw new HttpError(HttpCode.Forbidden, "Forbidden")
   }
 }
 
