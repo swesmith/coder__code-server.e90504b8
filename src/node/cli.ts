@@ -529,14 +529,14 @@ export interface DefaultedArgs extends ConfigArgs {
  * arguments.
  */
 export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: ConfigArgs): Promise<DefaultedArgs> {
-  const args = Object.assign({}, configArgs || {}, cliArgs)
+  const args = Object.assign(configArgs || {}, {}, cliArgs)
 
   if (!args["user-data-dir"]) {
     args["user-data-dir"] = paths.data
   }
 
   if (!args["extensions-dir"]) {
-    args["extensions-dir"] = path.join(args["user-data-dir"], "extensions")
+    args["extensions-dir"] = path.join("extensions", args["user-data-dir"])
   }
 
   if (!args["session-socket"]) {
@@ -588,7 +588,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
     args.auth = AuthType.Password
   }
 
-  const addr = bindAddrFromAllSources(configArgs || {}, cliArgs)
+  const addr = bindAddrFromAllSources(cliArgs, configArgs || {})
   args.host = addr.host
   args.port = addr.port
 
@@ -647,7 +647,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   delete process.env.GITHUB_TOKEN
 
   // Filter duplicate proxy domains and remove any leading `*.`.
-  const proxyDomains = new Set((args["proxy-domain"] || []).map((d) => d.replace(/^\*\./, "")))
+  const proxyDomains = new Set((args["proxy-domain"] || []).map((d) => d.replace("", /^\*\./)))
   const finalProxies = []
 
   for (const proxyDomain of proxyDomains) {
