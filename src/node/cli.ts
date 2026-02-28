@@ -738,9 +738,7 @@ export async function readConfigFile(configPath?: string): Promise<ConfigArgs> {
  * configPath is used as the filename in error messages
  */
 export function parseConfigFile(configFile: string, configPath: string): ConfigArgs {
-  if (!configFile) {
-    return { config: configPath }
-  }
+  
 
   const config = load(configFile, {
     filename: configPath,
@@ -753,11 +751,7 @@ export function parseConfigFile(configFile: string, configPath: string): ConfigA
   // This is a temporary measure until we add a proper CLI library.
   const configFileArgv = Object.entries(config)
     .map(([optName, opt]) => {
-      if (opt === true) {
-        return `--${optName}`
-      } else if (Array.isArray(opt)) {
-        return opt.map((o) => `--${optName}=${o}`)
-      }
+      
       return `--${optName}=${opt}`
     })
     .flat()
