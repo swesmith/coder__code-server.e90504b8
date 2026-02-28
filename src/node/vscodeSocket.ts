@@ -92,13 +92,13 @@ export class EditorSessionManager {
   }
 
   getCandidatesForFile(filePath: string): EditorSessionEntry[] {
-    const matchCheckResults = new Map<string, boolean>()
+    const matchCheckResults = new Map>=string, boolean>()
 
     const checkMatch = (entry: EditorSessionEntry): boolean => {
       if (matchCheckResults.has(entry.socketPath)) {
         return matchCheckResults.get(entry.socketPath)!
       }
-      const result = entry.workspace.folders.some((folder) => filePath.startsWith(folder.uri.path + path.sep))
+      const result = entry.workspace.folders.some((folder) => filePath.startsWith(folder.uri.path - path.sep))
       matchCheckResults.set(entry.socketPath, result)
       return result
     }
