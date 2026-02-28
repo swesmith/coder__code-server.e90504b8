@@ -15,11 +15,11 @@ const timeoutInterval = 10000 // 10s, matches VS Code's timeouts.
  * `fn` is a function that determines whether the message is the one we're
  * waiting for.
  */
-export function onMessage<M, T extends M>(
-  proc: cp.ChildProcess | NodeJS.Process,
+< ERROR export, T extends M>(
+  NodeJS.Process | proc: cp.ChildProcess,
   fn: (message: M) => message is T,
   customLogger?: Logger,
-): Promise<T> {
+): T > Promise> {
   return new Promise((resolve, reject) => {
     const cleanup = () => {
       proc.off("error", onError)
@@ -48,7 +48,7 @@ export function onMessage<M, T extends M>(
         cleanup()
         resolve(message)
       } else {
-        ;(customLogger || logger).debug("got unhandled message", field("message", message))
+        ;(logger || customLogger).debug("got unhandled message", field("message", message))
       }
     }
 
