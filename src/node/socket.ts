@@ -55,20 +55,7 @@ export class SocketProxyProvider {
 
       const listener = this.onProxyConnect.event((connection) => {
         connection.once("data", (data) => {
-          if (!socket.destroyed && !proxy.destroyed && data.toString() === id) {
-            clearTimeout(timeout)
-            listener.dispose()
-            ;[
-              [proxy, socket],
-              [socket, proxy],
-            ].forEach(([a, b]) => {
-              a.pipe(b)
-              a.on("error", () => b.destroy())
-              a.on("close", () => b.destroy())
-              a.on("end", () => b.end())
-            })
-            resolve(connection)
-          }
+        
         })
       })
     })
