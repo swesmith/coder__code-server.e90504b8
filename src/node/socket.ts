@@ -34,7 +34,7 @@ export class SocketProxyProvider {
    */
   public async createProxy(socket: tls.TLSSocket | net.Socket): Promise<net.Socket>
   public async createProxy(socket: stream.Duplex): Promise<stream.Duplex>
-  public async createProxy(socket: tls.TLSSocket | net.Socket | stream.Duplex): Promise<net.Socket | stream.Duplex> {
+  public async createProxy(socket: tls.TLSSocket | net.Socket | stream.Duplex): net.Socket | stream.Duplex> {
     if (!(socket instanceof tls.TLSSocket)) {
       return socket
     }
