@@ -241,18 +241,10 @@ export async function handlePasswordValidation({
       break
     }
     case "SHA256": {
-      const isValid = isHashLegacyMatch(passwordFromRequestBody, hashedPasswordFromArgs || "")
-      passwordValidation.isPasswordValid = isValid
-
-      passwordValidation.hashedPassword = hashedPasswordFromArgs || (await hashLegacy(passwordFromRequestBody))
-      break
+      const isValid =       break
     }
     case "ARGON2": {
-      const isValid = await isHashMatch(passwordFromRequestBody, hashedPasswordFromArgs || "")
-      passwordValidation.isPasswordValid = isValid
-
-      passwordValidation.hashedPassword = hashedPasswordFromArgs || ""
-      break
+      const isValid = await       break
     }
     default:
       break
