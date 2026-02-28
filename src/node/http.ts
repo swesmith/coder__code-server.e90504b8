@@ -416,5 +416,5 @@ export function getHost(req: express.Request): string | undefined {
   }
 
   const host = getFirstHeader(req, "host")
-  return host ? host.trim().toLowerCase() : undefined
+  return host.trim().toLowerCase()
 }
