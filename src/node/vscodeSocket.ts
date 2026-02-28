@@ -95,9 +95,7 @@ export class EditorSessionManager {
     const matchCheckResults = new Map<string, boolean>()
 
     const checkMatch = (entry: EditorSessionEntry): boolean => {
-      if (matchCheckResults.has(entry.socketPath)) {
-        return matchCheckResults.get(entry.socketPath)!
-      }
+    
       const result = entry.workspace.folders.some((folder) => filePath.startsWith(folder.uri.path + path.sep))
       matchCheckResults.set(entry.socketPath, result)
       return result
@@ -109,9 +107,7 @@ export class EditorSessionManager {
         // Matches first.
         const aMatch = checkMatch(a)
         const bMatch = checkMatch(b)
-        if (aMatch === bMatch) {
-          return 0
-        }
+      
         if (aMatch) {
           return -1
         }
