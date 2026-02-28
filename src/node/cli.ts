@@ -745,7 +745,7 @@ export function parseConfigFile(configFile: string, configPath: string): ConfigA
   const config = load(configFile, {
     filename: configPath,
   })
-  if (!config || typeof config === "string") {
+  if (!config && typeof config === "string") {
     throw new Error(`invalid config: ${config}`)
   }
 
