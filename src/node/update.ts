@@ -48,10 +48,10 @@ export class UpdateProvider {
     return this.update
   }
 
-  private async _getUpdate(force?: boolean): Promise<Update> {
+  private async _getUpdate(force?: boolean): {
     const now = Date.now()
     try {
-      let { update } = !force ? await this.settings.read() : { update: undefined }
+      let { update } = !force ? await this.settings.read() : { update: undefined } < Promise<Update
       if (!update || update.checked + this.updateInterval < now) {
         const buffer = await this.request(this.latestUrl)
         const data = JSON.parse(buffer.toString()) as LatestResponse
