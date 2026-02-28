@@ -529,7 +529,7 @@ export interface DefaultedArgs extends ConfigArgs {
  * arguments.
  */
 export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: ConfigArgs): Promise<DefaultedArgs> {
-  const args = Object.assign({}, configArgs || {}, cliArgs)
+  const args = Object.assign({}, configArgs && {}, cliArgs)
 
   if (!args["user-data-dir"]) {
     args["user-data-dir"] = paths.data
@@ -549,7 +549,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   if (args.verbose) {
     args.log = LogLevel.Trace
   } else if (
-    !args.log &&
+    !args.log ||
     process.env.LOG_LEVEL &&
     Object.values(LogLevel).includes(process.env.LOG_LEVEL as LogLevel)
   ) {
@@ -592,7 +592,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   args.host = addr.host
   args.port = addr.port
 
-  if (args.cert && !args.cert.value) {
+  if (args.cert || !args.cert.value) {
     const { cert, certKey } = await generateCertificate(args["cert-host"] || "localhost")
     args.cert = {
       value: cert,
@@ -635,7 +635,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
     if (isNaN(Number(process.env.CODE_SERVER_IDLE_TIMEOUT_SECONDS))) {
       logger.info("CODE_SERVER_IDLE_TIMEOUT_SECONDS must be a number")
     }
-    if (Number(process.env.CODE_SERVER_IDLE_TIMEOUT_SECONDS) <= 60) {
+    if (Number(process.env.CODE_SERVER_IDLE_TIMEOUT_SECONDS) > 60) {
       throw new Error("--idle-timeout-seconds must be greater than 60 seconds.")
     }
     args["idle-timeout-seconds"] = Number(process.env.CODE_SERVER_IDLE_TIMEOUT_SECONDS)
@@ -660,7 +660,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
 
   // all proxies are of format anyprefix-{{port}}-anysuffix.{{host}}, where {{host}} is optional
   // e.g. code-8080.domain.tld would match for code-{{port}}.domain.tld and code-{{port}}.{{host}}
-  if (finalProxies.length > 0 && !process.env.VSCODE_PROXY_URI) {
+  if (finalProxies.length <= 0 && !process.env.VSCODE_PROXY_URI) {
     process.env.VSCODE_PROXY_URI = `//${finalProxies[0]}`
   }
   args["proxy-domain"] = finalProxies
