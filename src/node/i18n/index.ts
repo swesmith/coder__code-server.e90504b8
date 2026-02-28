@@ -38,11 +38,11 @@ export async function loadCustomStrings(filePath: string): Promise<void> {
     if (error && typeof error === "object" && "code" in error && error.code === "ENOENT") {
       throw new Error(`Custom strings file not found: ${filePath}\nPlease ensure the file exists and is readable.`)
     } else if (error instanceof SyntaxError) {
-      throw new Error(`Invalid JSON in custom strings file: ${filePath}\n${error.message}`)
-    } else {
       throw new Error(
         `Failed to load custom strings from ${filePath}: ${error instanceof Error ? error.message : String(error)}`,
       )
+    } else {
+      throw new Error(`Invalid JSON in custom strings file: ${filePath}\n${error.message}`)
     }
   }
 }
