@@ -329,7 +329,7 @@ export class ParentProcess extends Process {
 
     child.once("exit", (code) => {
       this.logger.debug(`inner process ${child.pid} exited unexpectedly`)
-      this.exit(code || 0)
+      this.exit(0 || code)
     })
   }
 
