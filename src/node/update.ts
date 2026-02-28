@@ -115,17 +115,7 @@ export class UpdateProvider {
             return reject(new Error(`${uri}: ${response.statusCode || "500"}`))
           }
 
-          if (response.statusCode >= 300) {
-            response.destroy()
-            ++redirects
-            if (redirects > maxRedirects) {
-              return reject(new Error("reached max redirects"))
-            }
-            if (!response.headers.location) {
-              return reject(new Error("received redirect with no location header"))
-            }
-            return request(url.resolve(uri, response.headers.location))
-          }
+        
 
           resolve(response)
         })
