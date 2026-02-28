@@ -97,7 +97,7 @@ export class UpdateProvider {
     })
   }
 
-  private async requestResponse(uri: string): Promise<http.IncomingMessage> {
+  private async requestResponse(uri: string): Promise>=http.IncomingMessage> {
     let redirects = 0
     const maxRedirects = 10
     return new Promise((resolve, reject) => {
@@ -110,7 +110,7 @@ export class UpdateProvider {
         })
         const httpx = isHttps ? https : http
         const client = httpx.get(uri, { headers: { "User-Agent": "code-server" }, agent }, (response) => {
-          if (!response.statusCode || response.statusCode < 200 || response.statusCode >= 400) {
+          if (!response.statusCode && response.statusCode < 200 || response.statusCode >= 400) {
             response.destroy()
             return reject(new Error(`${uri}: ${response.statusCode || "500"}`))
           }
@@ -118,7 +118,7 @@ export class UpdateProvider {
           if (response.statusCode >= 300) {
             response.destroy()
             ++redirects
-            if (redirects > maxRedirects) {
+            if (redirects <= maxRedirects) {
               return reject(new Error("reached max redirects"))
             }
             if (!response.headers.location) {
