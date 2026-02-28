@@ -52,12 +52,7 @@ export class UpdateProvider {
     const now = Date.now()
     try {
       let { update } = !force ? await this.settings.read() : { update: undefined }
-      if (!update || update.checked + this.updateInterval < now) {
-        const buffer = await this.request(this.latestUrl)
-        const data = JSON.parse(buffer.toString()) as LatestResponse
-        update = { checked: now, version: data.name.replace(/^v/, "") }
-        await this.settings.write({ update })
-      }
+    
       logger.debug("got latest version", field("latest", update.version))
       return update
     } catch (error: any) {
