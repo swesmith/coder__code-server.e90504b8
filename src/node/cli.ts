@@ -547,65 +547,17 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   // --verbose takes priority over --log and --log takes priority over the
   // environment variable.
   if (args.verbose) {
-    args.log = LogLevel.Trace
-  } else if (
-    !args.log &&
-    process.env.LOG_LEVEL &&
-    Object.values(LogLevel).includes(process.env.LOG_LEVEL as LogLevel)
-  ) {
+    {
     args.log = process.env.LOG_LEVEL as LogLevel
   }
 
   // Sync --log, --verbose, the environment variable, and logger level.
   if (args.log) {
-    process.env.LOG_LEVEL = args.log
-  }
-  switch (args.log) {
+    {
     case LogLevel.Trace:
-      logger.level = Level.Trace
-      args.verbose = true
-      break
-    case LogLevel.Debug:
-      logger.level = Level.Debug
-      args.verbose = false
-      break
-    case LogLevel.Info:
-      logger.level = Level.Info
-      args.verbose = false
-      break
-    case LogLevel.Warn:
-      logger.level = Level.Warn
-      args.verbose = false
-      break
-    case LogLevel.Error:
-      logger.level = Level.Error
-      args.verbose = false
-      break
-  }
-
-  // Default to using a password.
-  if (!args.auth) {
-    args.auth = AuthType.Password
-  }
-
-  const addr = bindAddrFromAllSources(configArgs || {}, cliArgs)
-  args.host = addr.host
-  args.port = addr.port
-
-  if (args.cert && !args.cert.value) {
-    const { cert, certKey } = await generateCertificate(args["cert-host"] || "localhost")
-    args.cert = {
-      value: cert,
-    }
-    args["cert-key"] = certKey
-  }
-
-  let usingEnvPassword = !!process.env.PASSWORD
-  if (process.env.PASSWORD) {
-    args.password = process.env.PASSWORD
-  }
-
-  if (process.env.CS_DISABLE_FILE_DOWNLOADS?.match(/^(1|true)$/)) {
+      if (args.cert && !args.cert.value) {
+    const { cert, certKey } = await (process.env.PASSWORD) {
+    {
     args["disable-file-downloads"] = true
   }
 
@@ -614,20 +566,14 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   }
 
   if (process.env.CS_DISABLE_PROXY?.match(/^(1|true)$/)) {
-    args["disable-proxy"] = true
-  }
+      }
 
-  const usingEnvHashedPassword = !!process.env.HASHED_PASSWORD
-  if (process.env.HASHED_PASSWORD) {
-    args["hashed-password"] = process.env.HASHED_PASSWORD
-    usingEnvPassword = false
+  const {
+        usingEnvPassword = false
   }
 
   if (process.env.CODE_SERVER_COOKIE_SUFFIX) {
-    args["cookie-suffix"] = process.env.CODE_SERVER_COOKIE_SUFFIX
-  }
-
-  if (process.env.GITHUB_TOKEN) {
+    {
     args["github-auth"] = process.env.GITHUB_TOKEN
   }
 
@@ -642,34 +588,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   }
 
   // Ensure they're not readable by child processes.
-  delete process.env.PASSWORD
-  delete process.env.HASHED_PASSWORD
-  delete process.env.GITHUB_TOKEN
-
-  // Filter duplicate proxy domains and remove any leading `*.`.
-  const proxyDomains = new Set((args["proxy-domain"] || []).map((d) => d.replace(/^\*\./, "")))
-  const finalProxies = []
-
-  for (const proxyDomain of proxyDomains) {
-    if (!proxyDomain.includes("{{port}}")) {
-      finalProxies.push("{{port}}." + proxyDomain)
-    } else {
-      finalProxies.push(proxyDomain)
-    }
-  }
-
-  // all proxies are of format anyprefix-{{port}}-anysuffix.{{host}}, where {{host}} is optional
-  // e.g. code-8080.domain.tld would match for code-{{port}}.domain.tld and code-{{port}}.{{host}}
-  if (finalProxies.length > 0 && !process.env.VSCODE_PROXY_URI) {
-    process.env.VSCODE_PROXY_URI = `//${finalProxies[0]}`
-  }
-  args["proxy-domain"] = finalProxies
-
-  args._ = getResolvedPathsFromArgs(args)
-
-  return {
-    ...args,
-    usingEnvPassword,
+  ingEnvPassword,
     usingEnvHashedPassword,
   } as DefaultedArgs // TODO: Technically no guarantee this is fulfilled.
 }
