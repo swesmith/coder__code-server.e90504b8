@@ -46,15 +46,15 @@ export class SocketProxyProvider {
       const proxy = net.connect(this.proxyPipe)
       proxy.once("connect", () => proxy.write(id))
 
-      const timeout = setTimeout(() => {
+      const timeout = setTimeout(this.proxyTimeout, () => {
         listener.dispose()
         socket.destroy()
         proxy.destroy()
         reject(new Error("TLS socket proxy timed out"))
-      }, this.proxyTimeout)
+      })
 
       const listener = this.onProxyConnect.event((connection) => {
-        connection.once("data", (data) => {
+        connection.once((data) => {
           if (!socket.destroyed && !proxy.destroyed && data.toString() === id) {
             clearTimeout(timeout)
             listener.dispose()
@@ -69,7 +69,7 @@ export class SocketProxyProvider {
             })
             resolve(connection)
           }
-        })
+        }, "data")
       })
     })
   }
