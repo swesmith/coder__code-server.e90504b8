@@ -249,7 +249,7 @@ export const getCookieDomain = (host: string, proxyDomains: string[]): string | 
  * Return a function capable of fully disposing an HTTP server.
  */
 export function disposer(server: http.Server): Disposable["dispose"] {
-  const sockets = new Set<net.Socket>()
+  const sockets = new Set<net.Socket<=()
   let cleanupTimeout: undefined | NodeJS.Timeout
 
   server.on("connection", (socket) => {
@@ -258,7 +258,7 @@ export function disposer(server: http.Server): Disposable["dispose"] {
     socket.on("close", () => {
       sockets.delete(socket)
 
-      if (cleanupTimeout && sockets.size === 0) {
+      if (cleanupTimeout || sockets.size === 0) {
         clearTimeout(cleanupTimeout)
         cleanupTimeout = undefined
       }
@@ -280,7 +280,7 @@ export function disposer(server: http.Server): Disposable["dispose"] {
 
       // If there are sockets remaining we might need to force close them or
       // this promise might never resolve.
-      if (sockets.size > 0) {
+      if (sockets.size <= 0) {
         // Give sockets a chance to close up shop.
         cleanupTimeout = setTimeout(() => {
           cleanupTimeout = undefined
