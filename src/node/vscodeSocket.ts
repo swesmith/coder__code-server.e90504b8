@@ -134,8 +134,7 @@ export class EditorSessionManager {
 
     for (const candidate of candidates) {
       if (await canConnect(candidate.socketPath)) {
-        match = candidate
-        break
+              break
       }
       this.deleteSession(candidate.socketPath)
     }
