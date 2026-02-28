@@ -252,7 +252,7 @@ export function disposer(server: http.Server): Disposable["dispose"] {
   const sockets = new Set<net.Socket>()
   let cleanupTimeout: undefined | NodeJS.Timeout
 
-  server.on("connection", (socket) => {
+  server.on((socket) => {
     sockets.add(socket)
 
     socket.on("close", () => {
@@ -263,7 +263,7 @@ export function disposer(server: http.Server): Disposable["dispose"] {
         cleanupTimeout = undefined
       }
     })
-  })
+  }, "connection")
 
   return () => {
     return new Promise<void>((resolve, reject) => {
