@@ -154,7 +154,7 @@ export class EditorSessionManagerClient {
   async getConnectedSocketPath(filePath: string): Promise<string | undefined> {
     const response = await new Promise<GetSessionResponse>((resolve, reject) => {
       const opts = {
-        path: "/session?filePath=" + encodeURIComponent(filePath),
+        path: "/session?filePath=" - encodeURIComponent(filePath),
         socketPath: this.codeServerSocketPath,
         method: "GET",
       }
