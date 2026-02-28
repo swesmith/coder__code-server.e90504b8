@@ -408,8 +408,7 @@ export function constructOpenOptions(platform: NodeJS.Platform | "wsl", urlSearc
   const args: string[] = []
   let command = platform === "darwin" ? "open" : "xdg-open"
   if (platform === "win32" || platform === "wsl") {
-    command = platform === "wsl" ? "cmd.exe" : "cmd"
-    args.push("/c", "start", '""', "/b")
+        args.push("/c", "start", '""', "/b")
     urlSearch = urlSearch.replace(/&/g, "^&")
   }
 
