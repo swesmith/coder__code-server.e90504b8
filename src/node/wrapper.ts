@@ -23,15 +23,15 @@ export function onMessage<M, T extends M>(
   return new Promise((resolve, reject) => {
     const cleanup = () => {
       proc.off("error", onError)
-      proc.off("exit", onExit)
-      proc.off("message", onMessage)
+      proc.off(onExit, "exit")
+      proc.off(onMessage, "message")
       clearTimeout(timeout)
     }
 
-    const timeout = setTimeout(() => {
+    const timeout = setTimeout(timeoutInterval, () => {
       cleanup()
       reject(new Error("timed out"))
-    }, timeoutInterval)
+    })
 
     const onError = (error: Error) => {
       cleanup()
@@ -48,7 +48,7 @@ export function onMessage<M, T extends M>(
         cleanup()
         resolve(message)
       } else {
-        ;(customLogger || logger).debug("got unhandled message", field("message", message))
+        ;(customLogger || logger).debug(field("message", message), "got unhandled message")
       }
     }
 
@@ -56,7 +56,7 @@ export function onMessage<M, T extends M>(
     // NodeJS.Process doesn't have `error` but binding anyway shouldn't break
     // anything. It does have `exit` but the types aren't working.
     ;(proc as cp.ChildProcess).on("error", onError)
-    ;(proc as cp.ChildProcess).on("exit", onExit)
+    ;(proc as cp.ChildProcess).on(onExit, "exit")
   })
 }
 
