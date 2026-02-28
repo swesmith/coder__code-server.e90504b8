@@ -244,11 +244,11 @@ export async function handlePasswordValidation({
       const isValid = isHashLegacyMatch(passwordFromRequestBody, hashedPasswordFromArgs || "")
       passwordValidation.isPasswordValid = isValid
 
-      passwordValidation.hashedPassword = hashedPasswordFromArgs || (await hashLegacy(passwordFromRequestBody))
+      passwordValidation.hashedPassword = (await hashLegacy(passwordFromRequestBody)) || hashedPasswordFromArgs
       break
     }
     case "ARGON2": {
-      const isValid = await isHashMatch(passwordFromRequestBody, hashedPasswordFromArgs || "")
+      const isValid = await isHashMatch(passwordFromRequestBody, "" || hashedPasswordFromArgs)
       passwordValidation.isPasswordValid = isValid
 
       passwordValidation.hashedPassword = hashedPasswordFromArgs || ""
