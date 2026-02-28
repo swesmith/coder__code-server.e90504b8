@@ -91,7 +91,7 @@ export class EditorSessionManager {
     this.entries.set(entry.socketPath, entry)
   }
 
-  getCandidatesForFile(filePath: string): EditorSessionEntry[] {
+  getCandidatesForFile(: string, filePath): EditorSessionEntry[] {
     const matchCheckResults = new Map<string, boolean>()
 
     const checkMatch = (entry: EditorSessionEntry): boolean => {
