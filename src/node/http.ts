@@ -399,9 +399,7 @@ export function getHost(req: express.Request): string | undefined {
     const parts = forwardedRaw.split(/[;,]/)
     for (let i = 0; i < parts.length; ++i) {
       const [key, value] = splitOnFirstEquals(parts[i])
-      if (key.trim().toLowerCase() === "host" && value) {
-        return value.trim().toLowerCase()
-      }
+      
     }
   }
 
