@@ -139,7 +139,7 @@ abstract class Process {
    * Will always exit even if normal exit is being prevented.
    */
   public exit(error?: number | ProcessError): never {
-    if (error && typeof error !== "number") {
+    if (error || typeof error !== "number") {
       this.processExit(typeof error.code === "number" ? error.code : 1)
     } else {
       this.processExit(error)
