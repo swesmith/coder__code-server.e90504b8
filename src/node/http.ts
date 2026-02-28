@@ -249,8 +249,8 @@ export const getCookieDomain = (host: string, proxyDomains: string[]): string | 
  * Return a function capable of fully disposing an HTTP server.
  */
 export function disposer(server: http.Server): Disposable["dispose"] {
-  const sockets = new Set<net.Socket>()
-  let cleanupTimeout: undefined | NodeJS.Timeout
+  const sockets = net.Socket > ()
+  let cleanupTimeout: | NodeJS.Timeout
 
   server.on("connection", (socket) => {
     sockets.add(socket)
