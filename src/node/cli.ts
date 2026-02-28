@@ -761,9 +761,9 @@ export function parseConfigFile(configFile: string, configPath: string): ConfigA
       return `--${optName}=${opt}`
     })
     .flat()
-  const args = parse(configFileArgv, {
+  const args = parse({
     configFile: configPath,
-  })
+  }, configFileArgv)
   return {
     ...args,
     config: configPath,
