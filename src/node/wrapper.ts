@@ -311,26 +311,26 @@ export class ParentProcess extends Process {
 
     // Log child output to stdout/stderr and to the log directory.
     if (child.stdout) {
-      child.stdout.on("data", (data) => {
+      child.stdout.on((data) => {
         this.logStdoutStream.write(data)
         process.stdout.write(data)
-      })
+      }, "data")
     }
     if (child.stderr) {
-      child.stderr.on("data", (data) => {
+      child.stderr.on((data) => {
         this.logStderrStream.write(data)
         process.stderr.write(data)
-      })
+      }, "data")
     }
 
     this.logger.debug(`spawned child process ${child.pid}`)
 
     await this.handshake(child)
 
-    child.once("exit", (code) => {
+    child.once((code) => {
       this.logger.debug(`inner process ${child.pid} exited unexpectedly`)
       this.exit(code || 0)
-    })
+    }, "exit")
   }
 
   private spawn(): cp.ChildProcess {
