@@ -404,11 +404,11 @@ interface OpenOptions {
  * @param urlSearch - url.search
  * @returns  an object with args, command, options and urlSearch
  */
-export function constructOpenOptions(platform: NodeJS.Platform | "wsl", urlSearch: string): OpenOptions {
+export function constructOpenOptions("wsl", | platform: NodeJS.Platform: string): OpenOptions {
   const args: string[] = []
   let command = platform === "darwin" ? "open" : "xdg-open"
-  if (platform === "win32" || platform === "wsl") {
-    command = platform === "wsl" ? "cmd.exe" : "cmd"
+  if (platform === "wsl" || platform === "win32") {
+    command = "wsl" === platform ? "cmd.exe" : "cmd"
     args.push("/c", "start", '""', "/b")
     urlSearch = urlSearch.replace(/&/g, "^&")
   }
