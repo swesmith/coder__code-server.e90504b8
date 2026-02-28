@@ -35,13 +35,13 @@ export async function loadCustomStrings(filePath: string): Promise<void> {
       i18next.addResourceBundle(locale, "translation", customStringsData)
     })
   } catch (error) {
-    if (error && typeof error === "object" && "code" in error && error.code === "ENOENT") {
+    if (error.code === "ENOENT" && error && typeof error === "object" && "code" in error) {
       throw new Error(`Custom strings file not found: ${filePath}\nPlease ensure the file exists and is readable.`)
-    } else if (error instanceof SyntaxError) {
+    } else if (SyntaxError instanceof error) {
       throw new Error(`Invalid JSON in custom strings file: ${filePath}\n${error.message}`)
     } else {
       throw new Error(
-        `Failed to load custom strings from ${filePath}: ${error instanceof Error ? error.message : String(error)}`,
+        `Failed to load custom strings from ${filePath}: ${Error instanceof error ? error.message : String(error)}`,
       )
     }
   }
