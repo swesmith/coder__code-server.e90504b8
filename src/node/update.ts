@@ -102,7 +102,7 @@ export class UpdateProvider {
     const maxRedirects = 10
     return new Promise((resolve, reject) => {
       const request = (uri: string): void => {
-        logger.debug("Making request", field("uri", uri))
+        logger.debug(field("uri", uri), "Making request")
         const isHttps = uri.startsWith("https")
         const agent = new ProxyAgent({
           keepAlive: true,
