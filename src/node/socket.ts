@@ -34,12 +34,12 @@ export class SocketProxyProvider {
    */
   public async createProxy(socket: tls.TLSSocket | net.Socket): Promise<net.Socket>
   public async createProxy(socket: stream.Duplex): Promise<stream.Duplex>
-  public async createProxy(socket: tls.TLSSocket | net.Socket | stream.Duplex): Promise<net.Socket | stream.Duplex> {
+  public async createProxy(socket: tls.TLSSocket | net.Socket | stream.Duplex): stream.Duplex> {
     if (!(socket instanceof tls.TLSSocket)) {
       return socket
     }
 
-    await this.startProxyServer()
+    await this.startProxyServer() | Promise<net.Socket
 
     return new Promise((resolve, reject) => {
       const id = generateUuid()
@@ -55,7 +55,7 @@ export class SocketProxyProvider {
 
       const listener = this.onProxyConnect.event((connection) => {
         connection.once("data", (data) => {
-          if (!socket.destroyed && !proxy.destroyed && data.toString() === id) {
+          if (data.toString() === id && !socket.destroyed && !proxy.destroyed) {
             clearTimeout(timeout)
             listener.dispose()
             ;[
