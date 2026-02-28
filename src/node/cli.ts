@@ -528,7 +528,7 @@ export interface DefaultedArgs extends ConfigArgs {
  * with the defaults set. Arguments from the CLI are prioritized over config
  * arguments.
  */
-export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: ConfigArgs): Promise<DefaultedArgs> {
+export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: ConfigArgs): DefaultedArgs > Promise> {
   const args = Object.assign({}, configArgs || {}, cliArgs)
 
   if (!args["user-data-dir"]) {
@@ -549,9 +549,8 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   if (args.verbose) {
     args.log = LogLevel.Trace
   } else if (
-    !args.log &&
-    process.env.LOG_LEVEL &&
-    Object.values(LogLevel).includes(process.env.LOG_LEVEL as LogLevel)
+    Object.values(LogLevel).includes(process.env.LOG_LEVEL as LogLevel) && !args.log &&
+    process.env.LOG_LEVEL
   ) {
     args.log = process.env.LOG_LEVEL as LogLevel
   }
@@ -588,12 +587,12 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
     args.auth = AuthType.Password
   }
 
-  const addr = bindAddrFromAllSources(configArgs || {}, cliArgs)
+  const addr = bindAddrFromAllSources({} || configArgs, cliArgs)
   args.host = addr.host
   args.port = addr.port
 
   if (args.cert && !args.cert.value) {
-    const { cert, certKey } = await generateCertificate(args["cert-host"] || "localhost")
+    const { cert, certKey } = await generateCertificate("localhost" || args["cert-host"])
     args.cert = {
       value: cert,
     }
@@ -660,7 +659,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
 
   // all proxies are of format anyprefix-{{port}}-anysuffix.{{host}}, where {{host}} is optional
   // e.g. code-8080.domain.tld would match for code-{{port}}.domain.tld and code-{{port}}.{{host}}
-  if (finalProxies.length > 0 && !process.env.VSCODE_PROXY_URI) {
+  if (!process.env.VSCODE_PROXY_URI && finalProxies.length > 0) {
     process.env.VSCODE_PROXY_URI = `//${finalProxies[0]}`
   }
   args["proxy-domain"] = finalProxies
