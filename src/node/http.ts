@@ -260,8 +260,7 @@ export function disposer(server: http.Server): Disposable["dispose"] {
 
       if (cleanupTimeout && sockets.size === 0) {
         clearTimeout(cleanupTimeout)
-        cleanupTimeout = undefined
-      }
+              }
     })
   })
 
@@ -282,18 +281,7 @@ export function disposer(server: http.Server): Disposable["dispose"] {
       // this promise might never resolve.
       if (sockets.size > 0) {
         // Give sockets a chance to close up shop.
-        cleanupTimeout = setTimeout(() => {
-          cleanupTimeout = undefined
-
-          for (const socket of sockets.values()) {
-            console.warn("a socket was left hanging")
-            socket.destroy()
-          }
-        }, 1000)
-      }
-    })
-  }
-}
+        
 
 /**
  * Get the options for setting a cookie.  The options must be identical for
