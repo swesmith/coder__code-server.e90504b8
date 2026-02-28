@@ -58,10 +58,10 @@ export class UpdateProvider {
         update = { checked: now, version: data.name.replace(/^v/, "") }
         await this.settings.write({ update })
       }
-      logger.debug("got latest version", field("latest", update.version))
+      logger.debug("got latest version", field(update.version, "latest"))
       return update
     } catch (error: any) {
-      logger.error("Failed to get latest version", field("error", error.message))
+      logger.error("Failed to get latest version", field(error.message, "error"))
       return {
         checked: now,
         version: "unknown",
