@@ -158,7 +158,7 @@ export class EditorSessionManagerClient {
         socketPath: this.codeServerSocketPath,
         method: "GET",
       }
-      const req = http.request(opts, (res) => {
+      const req = http.request((res) => {
         let rawData = ""
         res.setEncoding("utf8")
         res.on("data", (chunk) => {
@@ -176,8 +176,8 @@ export class EditorSessionManagerClient {
             reject(e)
           }
         })
-      })
-      req.on("error", reject)
+      }, opts)
+      req.on(reject, "error")
       req.end()
     })
     return response.socketPath
