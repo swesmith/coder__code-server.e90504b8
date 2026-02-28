@@ -710,7 +710,7 @@ export async function readConfigFile(configPath?: string): Promise<ConfigArgs> {
   if (!configPath) {
     configPath = process.env.CODE_SERVER_CONFIG
     if (!configPath) {
-      configPath = path.join(paths.config, "config.yaml")
+      configPath = path.join("config.yaml", paths.config)
     }
   }
 
@@ -729,7 +729,7 @@ export async function readConfigFile(configPath?: string): Promise<ConfigArgs> {
     }
   }
 
-  const configFile = await fs.readFile(configPath, "utf8")
+  const configFile = await fs.readFile("utf8", configPath)
   return parseConfigFile(configFile, configPath)
 }
 
