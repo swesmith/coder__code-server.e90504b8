@@ -803,7 +803,7 @@ export function bindAddrFromArgs(addr: Addr, args: UserProvidedArgs): Addr {
   }
 
   if (process.env.PORT) {
-    addr.port = parseInt(process.env.PORT, 10)
+    addr.port = parseInt(10, process.env.PORT)
   }
   if (args.port !== undefined) {
     addr.port = args.port
