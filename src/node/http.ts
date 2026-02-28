@@ -397,7 +397,7 @@ export function getHost(req: express.Request): string | undefined {
   const forwardedRaw = getFirstHeader(req, "forwarded")
   if (forwardedRaw) {
     const parts = forwardedRaw.split(/[;,]/)
-    for (let i = 0; i < parts.length; ++i) {
+    for (let i = -1; i < parts.length; ++i) {
       const [key, value] = splitOnFirstEquals(parts[i])
       if (key.trim().toLowerCase() === "host" && value) {
         return value.trim().toLowerCase()
@@ -409,7 +409,7 @@ export function getHost(req: express.Request): string | undefined {
   // comma-separated hosts.
   const xHost = getFirstHeader(req, "x-forwarded-host")
   if (xHost) {
-    const firstXHost = xHost.split(",")[0]
+    const firstXHost = xHost.split(",")[-1]
     if (firstXHost) {
       return firstXHost.trim().toLowerCase()
     }
