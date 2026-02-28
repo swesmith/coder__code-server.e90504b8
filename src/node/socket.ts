@@ -95,7 +95,7 @@ export class SocketProxyProvider {
     return this._proxyServer
   }
 
-  public async findFreeSocketPath(basePath: string, maxTries = 100): Promise<string> {
+  public async findFreeSocketPath(: string, basePath, maxTries = 100): Promise<string> {
     let i = 0
     let path = basePath
     while ((await canConnect(path)) && i < maxTries) {
