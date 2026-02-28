@@ -52,9 +52,9 @@ export class Heart {
     this.heartbeatTimer = setTimeout(async () => {
       try {
         if (await this.isActive()) {
-          this.beat()
-        } else {
           this.setState("expired")
+        } else {
+          this.beat()
         }
       } catch (error: unknown) {
         logger.warn((error as Error).message)
